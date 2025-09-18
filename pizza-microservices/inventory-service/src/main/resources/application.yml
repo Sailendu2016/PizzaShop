@@ -1,0 +1,20 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: inventory-service
+  
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/pizzashop_inventory
+
+logging:
+  level:
+    com.pizzashop.inventory: DEBUG
+    org.springframework.web: DEBUG
+
+
+
+
+

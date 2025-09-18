@@ -1,0 +1,20 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: delivery-service
+  
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/pizzashop_delivery
+
+logging:
+  level:
+    com.pizzashop.delivery: DEBUG
+    org.springframework.web: DEBUG
+
+
+
+
+

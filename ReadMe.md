@@ -37,6 +37,20 @@ The system is composed of multiple microservices, each handling a specific domai
 
 ---
 
+## Project Structure:
+pizza-microservices/
+ ├── product-service/       # Spring Boot + Postgres
+ ├── order-service/         # Spring Boot + Postgres
+ ├── inventory-service/     # Spring Boot + MongoDB
+ ├── payment-service/       # Spring Boot + MySQL
+ ├── delivery-service/      # Spring Boot + MongoDB
+ ├── user-service/          # Spring Boot + Postgres
+ ├── api-gateway/           # Spring Cloud Gateway
+ ├── service-registry/      # Eureka
+ ├── docker-compose.yml     # DBs, Kafka, Services
+
+
+
 ## Setup & Run
 
 ### 1. Start PostgreSQL with Docker
@@ -48,3 +62,44 @@ docker run --name my_postgres_db \
   -p 5432:5432 \
   -v pgdata:/var/lib/postgresql/data \
   -d postgres
+
+### 2. Run MongoDB with Docker
+docker run --name mongo_db -p 27017:27017 -d mongo
+
+###3. Start product service
+cd product-service
+mvn spring-boot:run
+
+##########################################################
+##  Database Schema
+
+1. Products (Postgres): id, name, description, price
+
+2. Orders (Postgres): id, customer_id, order_date, status
+
+3. Order Items (Postgres): id, order_id, product_id, quantity, price
+
+4. Payments (Postgres/MySQL): id, order_id, amount, status, method
+
+5. Customers (Postgres): id, name, email, phone, address
+
+6. Inventory (MongoDB): { item, quantity, unit }
+
+7. Delivery (MongoDB): { orderId, deliveryPerson, status, location }
+
+###########################################################
+
+# Roadmap
+
+1. Setup Postgres with Docker
+2. Create Product Service (Spring Boot + PostgreSQL CRUD)
+3. Add Order Service
+4. Add Payment Service
+5. Add Inventory Service (MongoDB)
+6. Add Delivery Service
+7. Add Service Registry (Eureka)
+8. Add API Gateway
+9. Integrate Kafka for events
+10. Implement Saga pattern for distributed transactions
+
+##########################################################

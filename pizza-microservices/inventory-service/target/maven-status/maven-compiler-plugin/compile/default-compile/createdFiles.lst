@@ -1,0 +1,5 @@
+com\pizzashop\inventory\repository\InventoryRepository.class
+com\pizzashop\inventory\InventoryServiceApplication.class
+com\pizzashop\inventory\model\InventoryItem.class
+com\pizzashop\inventory\service\InventoryService.class
+com\pizzashop\inventory\controller\InventoryController.class

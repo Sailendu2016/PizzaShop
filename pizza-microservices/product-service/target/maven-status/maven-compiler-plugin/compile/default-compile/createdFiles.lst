@@ -1,0 +1,5 @@
+com\pizzashop\product\repository\ProductRepository.class
+com\pizzashop\product\service\ProductService.class
+com\pizzashop\product\model\Product.class
+com\pizzashop\product\ProductServiceApplication.class
+com\pizzashop\product\controller\ProductController.class

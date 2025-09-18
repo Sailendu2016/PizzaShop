@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  # Database
+  postgres:
+    image: postgres:15
+    container_name: postgres_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: pgAdmin
+      POSTGRES_DB: pos
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - pizzashop-network
+
+  mongo_db:
+    image: mongo:6
+    container_name: mongo_db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+    networks:
+      - pizzashop-network
+
+  # Product Service
+  product-service:
+    build: ./product-service
+    container_name: pizzashop_product_service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/pos
+      JAVA_TOOL_OPTIONS: "-Duser.timezone=Asia/Kolkata"
+    networks:
+      - pizzashop-network
+
+  inventory-service:
+    build: ./inventory-service
+    container_name: pizzashop_inventory_service
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATA_MONGODB_URI: mongodb://mongo_db:27017/pizzashop_inventory
+    depends_on:
+      - mongo_db
+    networks:
+      - pizzashop-network
+
+
+
+volumes:
+  pgdata:
+  mongodata:
+
+networks:
+  pizzashop-network:
+    driver: bridge
